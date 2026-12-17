@@ -1,0 +1,14 @@
+<UserControl x:Class="LMGameBooster.Appearance.AppearancePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="16">
+        <TextBlock Text="{DynamicResource Str_Language}" Foreground="{DynamicResource TextBrush}" FontSize="16" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,20">
+            <RadioButton x:Name="RbEs" Content="🇪🇸 Español" GroupName="lang" Margin="0,0,16,0" Foreground="{DynamicResource TextBrush}" Checked="Lang_Checked" Tag="es"/>
+            <RadioButton x:Name="RbEn" Content="🇺🇸 English" GroupName="lang" Foreground="{DynamicResource TextBrush}" Checked="Lang_Checked" Tag="en"/>
+        </StackPanel>
+
+        <TextBlock Text="{DynamicResource Str_Theme}" Foreground="{DynamicResource TextBrush}" FontSize="16" FontWeight="SemiBold"/>
+        <WrapPanel x:Name="Swatches" Margin="0,8,0,0"/>
+    </StackPanel>
+</UserControl>

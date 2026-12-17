@@ -1,0 +1,50 @@
+<Window x:Class="LMGameBooster.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="DofusBoost" Height="720" Width="1040" MinHeight="620" MinWidth="900"
+ WindowStartupLocation="CenterScreen" Background="{StaticResource Bg}" Foreground="{StaticResource Text}">
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Grid.Row="0" Margin="0,0,0,20">
+   <StackPanel><TextBlock Text="DofusBoost" FontSize="30" FontWeight="Bold"/><TextBlock Text="Optimizador independiente para Dofus" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/></StackPanel>
+   <Border DockPanel.Dock="Right" Background="{StaticResource Panel}" CornerRadius="10" Padding="14,9" VerticalAlignment="Center"><TextBlock x:Name="StatusText" Text="ESPERANDO DOFUS" FontWeight="Bold" Foreground="{StaticResource Muted}"/></Border>
+  </DockPanel>
+  <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="12" Padding="16" Margin="0,0,0,18">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="CUENTAS DETECTADAS" Foreground="{StaticResource Muted}"/><TextBlock x:Name="AccountsText" Text="0" FontSize="28" FontWeight="Bold"/></StackPanel>
+    <StackPanel Grid.Column="1"><TextBlock Text="CPU" Foreground="{StaticResource Muted}"/><TextBlock x:Name="CpuText" Text="—" FontSize="28" FontWeight="Bold"/></StackPanel>
+    <StackPanel Grid.Column="2"><TextBlock Text="GPU / TEMPERATURA" Foreground="{StaticResource Muted}"/><TextBlock x:Name="GpuText" Text="—" FontSize="28" FontWeight="Bold"/></StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="310"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="{StaticResource Panel}" CornerRadius="12" Padding="18">
+    <StackPanel>
+     <TextBlock Text="CONTROL" FontSize="18" FontWeight="Bold" Margin="0,0,0,14"/>
+     <CheckBox x:Name="AutoCheck" Content="Activar automáticamente al abrir Dofus" IsChecked="True" Checked="AutoCheck_Changed" Unchecked="AutoCheck_Changed"/>
+     <Separator Margin="0,12" Background="#394155"/>
+     <TextBlock Text="Opciones del perfil" FontWeight="SemiBold" Margin="0,0,0,8"/>
+     <CheckBox x:Name="PriorityCheck" Content="Prioridad dinámica" IsChecked="True"/>
+     <CheckBox x:Name="ServicesCheck" Content="Pausar servicios de Windows" IsChecked="True"/>
+     <CheckBox x:Name="RamCheck" Content="Limpiar RAM en espera" IsChecked="True"/>
+     <CheckBox x:Name="TempCheck" Content="Limpiar temporales" IsChecked="True"/>
+     <CheckBox x:Name="GameBarCheck" Content="Desactivar Xbox Game Bar" IsChecked="True"/>
+     <CheckBox x:Name="DndCheck" Content="No molestar" IsChecked="True"/>
+     <CheckBox x:Name="GpuCheck" Content="Preferir GPU dedicada" IsChecked="True"/>
+     <CheckBox x:Name="ArrangeCheck" Content="Ordenar ventanas automáticamente" IsChecked="False"/>
+     <Separator Margin="0,12" Background="#394155"/>
+     <WrapPanel><Button Content="Activar ahora" Click="Activate_Click"/><Button Content="Restaurar" Background="#394155" Click="Restore_Click"/></WrapPanel>
+     <Button Content="Limpiar DNS" Background="#394155" Margin="0,12,0,0" Click="FlushDns_Click"/>
+     <TextBlock Text="Los cambios se restauran al cerrar DofusBoost o al pulsar Restaurar." TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,14,0,0"/>
+    </StackPanel>
+   </Border>
+   <Border Grid.Column="2" Background="{StaticResource Panel}" CornerRadius="12" Padding="18">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock Text="MONITOR Y REGISTRO" FontSize="18" FontWeight="Bold"/>
+     <TextBlock x:Name="NetworkText" Grid.Row="1" Text="Red: esperando mediciones…" Foreground="{StaticResource Muted}" Margin="0,8,0,14"/>
+     <ListBox x:Name="LogList" Grid.Row="2" Background="#111722" Foreground="#DCE2F2" BorderThickness="0" Padding="10" FontFamily="Consolas" FontSize="12"/>
+    </Grid>
+   </Border>
+  </Grid>
+  <TextBlock Grid.Row="3" Text="DofusBoost • LM Game Booster" Foreground="{StaticResource Muted}" HorizontalAlignment="Right" Margin="0,14,0,0"/>
+ </Grid>
+</Window>
