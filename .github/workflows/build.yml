@@ -1,0 +1,49 @@
+
+name: Crear EXE de DofusBoost
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Compilar DofusBoost
+        shell: pwsh
+        run: |
+          $project = Get-ChildItem -Path . -Filter DofusBoost.csproj -Recurse | Select-Object -First 1
+
+          if (-not $project) {
+            throw "No se encontro DofusBoost.csproj"
+          }
+
+          dotnet publish $project.FullName `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -o "$env:GITHUB_WORKSPACE\publish"
+
+      - name: Guardar EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: DofusBoost-Windows-x64
+          path: publish/
+          if-no-files-found: error
